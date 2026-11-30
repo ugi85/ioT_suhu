@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IoT EcoSense - Multi-Room Realtime Monitoring System</title>
+  <title>IoT EcoSense -Realtime Monitoring System</title>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -92,6 +92,7 @@
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
+
     .no-scrollbar {
       -ms-overflow-style: none;
       scrollbar-width: none;
@@ -112,7 +113,8 @@
       <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0 flex-1 sm:flex-initial">
         <div
           class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-teal-500 via-teal-400 to-cyan-400 flex items-center justify-center shadow-lg shadow-teal-500/25 flex-shrink-0">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-slate-950 font-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-slate-950 font-black" fill="none" stroke="currentColor"
+            viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
         </div>
@@ -185,6 +187,17 @@
           </svg>
         </button>
 
+        <!-- Tombol Panduan Pengguna -->
+        <a href="panduan/"
+          class="inline-flex items-center space-x-1.5 px-2.5 py-2 sm:px-3 sm:py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-teal-300 border border-slate-700 hover:border-teal-500/40 transition text-xs font-semibold flex-shrink-0"
+          title="Buka Panduan Pengguna & Tutorial Setup">
+          <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span class="hidden sm:inline">Panduan</span>
+        </a>
+
         <!-- Tombol Buka di HP / Scan QR Magic Link (Desktop only) -->
         <button id="btnOpenSharePhone" onclick="openShareModal()"
           class="hidden lg:flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-teal-300 hover:text-white border border-teal-500/30 transition text-xs font-semibold shadow-sm"
@@ -229,7 +242,8 @@
 
       <!-- Room Tabs / Selector -->
       <div class="flex items-center space-x-2 overflow-x-auto pb-0.5 sm:pb-0 text-xs no-scrollbar">
-        <span id="labelRoomNav" class="text-slate-400 font-semibold whitespace-nowrap hidden md:inline">Tampilan Ruangan:</span>
+        <span id="labelRoomNav" class="text-slate-400 font-semibold whitespace-nowrap hidden md:inline">Tampilan
+          Ruangan:</span>
 
         <!-- Tab: Semua Ruangan (Overview Grid) -->
         <button onclick="selectRoom('all')" id="tabRoom_all"
@@ -247,7 +261,8 @@
 
       <!-- Quick Room Actions -->
       <div class="flex items-center space-x-2 text-xs">
-        <span id="activeRoomIndicator" class="text-slate-400 text-[11px] sm:text-xs">Mode: <strong class="text-white">Overview Semua
+        <span id="activeRoomIndicator" class="text-slate-400 text-[11px] sm:text-xs">Mode: <strong
+            class="text-white">Overview Semua
             Ruangan</strong></span>
       </div>
 
@@ -453,15 +468,18 @@
     </div>
 
     <!-- C. GRAFIK TREN TELEMETRI REALTIME (DILENGKAPI TOGGLE EXPAND / COLLAPSE) -->
-    <section id="chartSectionCard" class="p-5 sm:p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl space-y-4 transition-all duration-300">
+    <section id="chartSectionCard"
+      class="p-5 sm:p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl space-y-4 transition-all duration-300">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        
+
         <!-- Header Info (Bisa diklik untuk toggle ciutkan / buka grafik) -->
-        <div class="cursor-pointer select-none group" onclick="toggleChartCollapse()" title="Klik untuk ciutkan atau buka grafik">
+        <div class="cursor-pointer select-none group" onclick="toggleChartCollapse()"
+          title="Klik untuk ciutkan atau buka grafik">
           <div class="flex items-center space-x-2">
             <h2 id="chartTitle" class="text-base font-bold text-white tracking-tight flex items-center gap-2">
               <span>Tren Telemetri Realtime</span>
-              <span id="chartCollapsedBadge" class="hidden px-2 py-0.5 rounded text-[10px] font-medium bg-slate-800 text-slate-400 border border-slate-700">
+              <span id="chartCollapsedBadge"
+                class="hidden px-2 py-0.5 rounded text-[10px] font-medium bg-slate-800 text-slate-400 border border-slate-700">
                 Grafik Diciutkan
               </span>
             </h2>
@@ -492,9 +510,11 @@
           </div>
 
           <!-- Chart Limit Selector (15, 30, 50, 100 Data) -->
-          <div id="chartLimitControls" class="flex items-center bg-slate-800/80 p-1 rounded-xl border border-slate-700 text-xs transition-opacity duration-200">
+          <div id="chartLimitControls"
+            class="flex items-center bg-slate-800/80 p-1 rounded-xl border border-slate-700 text-xs transition-opacity duration-200">
             <button onclick="setChartLimit(15)" id="btnLimit15"
-              class="px-2.5 py-1 rounded-lg bg-teal-500/20 text-teal-300 font-semibold border border-teal-500/30 transition">15 Data</button>
+              class="px-2.5 py-1 rounded-lg bg-teal-500/20 text-teal-300 font-semibold border border-teal-500/30 transition">15
+              Data</button>
             <button onclick="setChartLimit(30)" id="btnLimit30"
               class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition">30 Data</button>
             <button onclick="setChartLimit(50)" id="btnLimit50"
@@ -513,11 +533,15 @@
             <button id="btnToggleChartHeight" onclick="toggleChartHeight()"
               class="px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition flex items-center gap-1.5 text-xs"
               title="Perbesar / Perkecil Ukuran Grafik (Mode Luas)">
-              <svg id="iconExpandHeight" class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+              <svg id="iconExpandHeight" class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
               </svg>
-              <svg id="iconCompressHeight" class="w-3.5 h-3.5 hidden text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 9L4 4m0 0h4m-4 0v4m11 1l5-5m0 0h-4m4 0v4M9 15l-5 5m0 0h4m-4 0v-4m11-1l5 5m0 0h-4m4 0v-4" />
+              <svg id="iconCompressHeight" class="w-3.5 h-3.5 hidden text-teal-400" fill="none" stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 9L4 4m0 0h4m-4 0v4m11 1l5-5m0 0h-4m4 0v4M9 15l-5 5m0 0h4m-4 0v-4m11-1l5 5m0 0h-4m4 0v-4" />
               </svg>
               <span id="textExpandHeight" class="hidden md:inline text-[11px] font-medium">Mode Luas</span>
             </button>
@@ -526,7 +550,8 @@
             <button id="btnToggleChartCollapse" onclick="toggleChartCollapse()"
               class="px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-teal-300 border border-slate-700 transition flex items-center gap-1.5 text-xs font-semibold shadow-sm"
               title="Ciutkan atau Buka Grafik Tren">
-              <svg id="iconChevronCollapse" class="w-4 h-4 text-teal-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg id="iconChevronCollapse" class="w-4 h-4 text-teal-400 transition-transform duration-300" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7" />
               </svg>
               <span id="textToggleCollapse" class="text-[11px]">Ciutkan</span>
@@ -554,18 +579,21 @@
             <h2 class="text-base font-bold text-white tracking-tight flex items-center gap-2 flex-wrap">
               <span>Log Riwayat Telemetri</span>
               <span id="tableTotalRecordsBadge"
-                class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-teal-300 border border-slate-700 font-mono">0 Data</span>
+                class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-teal-300 border border-slate-700 font-mono">0
+                Data</span>
               <span id="tableStorageBadge"
                 class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700 font-mono"
                 title="Kapasitas penyimpanan Google Spreadsheet & sistem rotasi otomatis (Auto-FIFO)">
                 <span id="dotStorageStatus" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                 <span id="textStorageCapacity">Kapasitas: 0 / 10.000</span>
               </span>
-              <span id="tableFilterActiveBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              <span id="tableFilterActiveBadge"
+                class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
                 Filter Aktif
               </span>
             </h2>
-            <p id="tableSubtitle" class="text-xs text-slate-400 mt-0.5">Riwayat lengkap pembacaan sensor yang tersimpan pada Google Spreadsheet</p>
+            <p id="tableSubtitle" class="text-xs text-slate-400 mt-0.5">Riwayat lengkap pembacaan sensor yang tersimpan
+              pada Google Spreadsheet</p>
           </div>
 
           <!-- Download Action Buttons (XLSX & CSV) -->
@@ -578,7 +606,8 @@
                   d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
               <span>Unduh XLSX</span>
-              <span id="badgeExportCount" class="px-1.5 py-0.2 rounded-full bg-emerald-700/90 text-[10px] font-mono">0</span>
+              <span id="badgeExportCount"
+                class="px-1.5 py-0.2 rounded-full bg-emerald-700/90 text-[10px] font-mono">0</span>
             </button>
 
             <!-- Download CSV Button (Secondary) -->
@@ -591,22 +620,29 @@
         </div>
 
         <!-- Database Storage Alert Banner (Tampil Otomatis saat >= 80% Penuh) -->
-        <div id="bannerStorageAlert" class="hidden p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-start gap-3">
+        <div id="bannerStorageAlert"
+          class="hidden p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-start gap-3">
           <span class="text-lg">📦</span>
           <div class="flex-1">
             <div class="font-bold flex items-center justify-between flex-wrap gap-1">
-              <span>Pengingat Kapasitas Database: <span id="valStorageText">8.500 / 10.000 baris</span> (<span id="valStoragePercent">85%</span>)</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 border border-amber-500/40 text-amber-200">Auto-Rotate FIFO Aktif</span>
+              <span>Pengingat Kapasitas Database: <span id="valStorageText">8.500 / 10.000 baris</span> (<span
+                  id="valStoragePercent">85%</span>)</span>
+              <span
+                class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 border border-amber-500/40 text-amber-200">Auto-Rotate
+                FIFO Aktif</span>
             </div>
             <p class="text-slate-300 text-[11px] mt-1 leading-relaxed">
-              Database hampir mencapai batas optimal. Anda <strong>tidak perlu menghapus data secara manual</strong>—fitur <em>Auto-Replace FIFO</em> akan otomatis menimpa baris paling lama dengan data sensor terbaru sehingga alat Anda dapat terus mencatat 24/7 tanpa henti. Jika Anda memerlukan arsip data lama, silakan klik tombol <strong>"Unduh XLSX"</strong> di atas.
+              Database hampir mencapai batas optimal. Anda <strong>tidak perlu menghapus data secara
+                manual</strong>—fitur <em>Auto-Replace FIFO</em> akan otomatis menimpa baris paling lama dengan data
+              sensor terbaru sehingga alat Anda dapat terus mencatat 24/7 tanpa henti. Jika Anda memerlukan arsip data
+              lama, silakan klik tombol <strong>"Unduh XLSX"</strong> di atas.
             </p>
           </div>
         </div>
 
         <!-- Filter Controls Grid / Toolbar -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-1 text-xs">
-          
+
           <!-- 1. Filter Ruangan / Device -->
           <div>
             <label class="block text-[11px] text-slate-400 font-medium mb-1">Filter Ruangan:</label>
@@ -644,10 +680,13 @@
           <div>
             <label class="block text-[11px] text-slate-400 font-medium mb-1">Cari Kata Kunci:</label>
             <div class="relative">
-              <input type="text" id="tableFilterInput" placeholder="Cari jam / ID / teks..." oninput="handleSearchInput()"
+              <input type="text" id="tableFilterInput" placeholder="Cari jam / ID / teks..."
+                oninput="handleSearchInput()"
                 class="w-full px-2.5 py-1.5 pl-7 bg-slate-800/90 border border-slate-700 rounded-xl text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-teal-500">
-              <svg class="w-3.5 h-3.5 text-slate-500 absolute left-2 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              <svg class="w-3.5 h-3.5 text-slate-500 absolute left-2 top-2" fill="none" stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
             </div>
           </div>
@@ -675,7 +714,8 @@
         </div>
 
         <!-- Custom Date Range Picker Container (Hanya muncul jika "Pilih Tanggal Sendiri..." dipilih) -->
-        <div id="customDateRangeContainer" class="hidden flex flex-wrap items-center gap-3 p-2.5 bg-slate-950/60 rounded-xl border border-slate-800 text-xs">
+        <div id="customDateRangeContainer"
+          class="hidden flex flex-wrap items-center gap-3 p-2.5 bg-slate-950/60 rounded-xl border border-slate-800 text-xs">
           <span class="text-slate-400 text-[11px] font-semibold">Rentang Tanggal Kustom:</span>
           <div class="flex items-center space-x-1.5">
             <span class="text-slate-500 text-[11px]">Dari:</span>
@@ -752,7 +792,12 @@
   <footer class="border-t border-slate-800/80 py-4 bg-slate-950/80 text-center text-xs text-slate-500">
     <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
       <span class="font-medium">IoT EcoSense &bull; Multi-Room Realtime Monitoring &copy; 2026</span>
-      <span>ESP32 Firmware &bull; Google Sheets Database &bull; Dynamic Provisioning</span>
+      <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+        <a href="panduan/" class="text-teal-400 hover:text-teal-300 font-semibold hover:underline transition">📘 Panduan
+          Pengguna</a>
+        <span class="text-slate-700">&bull;</span>
+        <span>ESP32 Firmware &bull; Google Sheets Database &bull; Dynamic Provisioning</span>
+      </div>
     </div>
   </footer>
 
@@ -849,13 +894,18 @@
       <div class="space-y-4 text-xs">
 
         <!-- Onboarding Notice untuk Konsumen Baru -->
-        <div id="cfgOnboardingAlert" class="hidden p-3 bg-teal-500/10 border border-teal-500/30 rounded-xl text-teal-300 text-xs">
+        <div id="cfgOnboardingAlert"
+          class="hidden p-3 bg-teal-500/10 border border-teal-500/30 rounded-xl text-teal-300 text-xs">
           <div class="font-bold flex items-center gap-1.5 mb-1">
             <span>👋</span>
             <span>Selamat Datang di IoT EcoSense!</span>
           </div>
           <p class="text-slate-300 leading-relaxed text-[11px]">
-            Silakan tempelkan <strong>Web App URL</strong> dari Google Spreadsheet pribadi Anda di bawah ini untuk memulai pemantauan suhu &amp; kelembaban ruangan secara realtime.
+            Silakan tempelkan <strong>Web App URL</strong> dari Google Spreadsheet pribadi Anda di bawah ini untuk
+            memulai pemantauan suhu &amp; kelembaban ruangan secara realtime.
+            <a href="panduan/#langkah-1"
+              class="inline-block mt-1 text-teal-300 hover:text-teal-200 font-bold underline">Belum punya URL? Baca
+              Panduan Setup Lengkap &rarr;</a>
           </p>
         </div>
 
@@ -876,7 +926,8 @@
               <span>📱</span>
               <span>Buka di HP (Scan QR &amp; Magic Link)</span>
             </div>
-            <div class="text-[11px] text-slate-400 mt-0.5">Buka sekali di HP via QR Code, otomatis tersimpan selamanya.</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Buka sekali di HP via QR Code, otomatis tersimpan selamanya.
+            </div>
           </div>
           <button type="button" onclick="closeSettingsModal(); openShareModal();"
             class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs whitespace-nowrap shadow-md shadow-teal-700/20 transition flex items-center gap-1">
@@ -973,8 +1024,7 @@
   <!-- ===================================================================== -->
   <div id="shareModal"
     class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
-    <div
-      class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-md shadow-2xl p-6 space-y-5 text-center">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-md shadow-2xl p-6 space-y-5 text-center">
 
       <!-- Modal Header -->
       <div class="flex items-center justify-between border-b border-slate-800 pb-3 text-left">
@@ -1004,7 +1054,8 @@
           <img id="shareQrImage" src="" alt="QR Code Link HP" class="w-48 h-48 block mx-auto object-contain">
         </div>
         <p class="text-xs text-slate-300">
-          Arahkan <strong>Kamera HP</strong> Anda ke QR Code di atas untuk membuka dashboard secara instan tanpa perlu ketik URL lagi!
+          Arahkan <strong>Kamera HP</strong> Anda ke QR Code di atas untuk membuka dashboard secara instan tanpa perlu
+          ketik URL lagi!
         </p>
       </div>
 
@@ -2171,9 +2222,9 @@
 
       // Periksa apakah ada filter yang sedang aktif
       const isFilterActive = (AppState.table.roomFilter && AppState.table.roomFilter !== 'all') ||
-                             (AppState.table.statusFilter && AppState.table.statusFilter !== 'all') ||
-                             (AppState.table.datePreset && AppState.table.datePreset !== 'all') ||
-                             (AppState.table.searchQuery && AppState.table.searchQuery.trim() !== '');
+        (AppState.table.statusFilter && AppState.table.statusFilter !== 'all') ||
+        (AppState.table.datePreset && AppState.table.datePreset !== 'all') ||
+        (AppState.table.searchQuery && AppState.table.searchQuery.trim() !== '');
 
       const filterBadge = document.getElementById('tableFilterActiveBadge');
       if (filterBadge) {
@@ -2378,7 +2429,7 @@
       const now = new Date();
       const pad = n => String(n).padStart(2, '0');
       const dateStr = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}`;
-      
+
       let roomTag = 'SemuaRuangan';
       const activeRoom = AppState.table.roomFilter || AppState.selectedRoomId;
       if (activeRoom && activeRoom !== 'all') {
@@ -3211,8 +3262,10 @@
     }
   </script>
   <!-- Notification Toast Container -->
-  <div id="exportToast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-    <div class="flex items-center space-x-2.5 px-4 py-3 rounded-2xl bg-emerald-600 text-white shadow-2xl border border-emerald-400/30 text-xs font-semibold">
+  <div id="exportToast"
+    class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div
+      class="flex items-center space-x-2.5 px-4 py-3 rounded-2xl bg-emerald-600 text-white shadow-2xl border border-emerald-400/30 text-xs font-semibold">
       <svg class="w-5 h-5 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
       </svg>

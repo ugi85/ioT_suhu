@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan Pengguna — IoT EcoSense</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+            },
+            darkBg: '#090d16',
+            cardBg: '#131b2e',
+            borderSubtle: '#1e293b'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #25334d;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b4e6f;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    section[id] {
+      scroll-margin-top: 5.5rem;
+    }
+
+    .toc-link.active {
+      background: rgba(20, 184, 166, 0.14);
+      color: #2dd4bf;
+      border-color: rgba(20, 184, 166, 0.35);
+      font-weight: 700;
+    }
+
+    @keyframes pulse-slow {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.25;
+      }
+    }
+
+    .led-pulse-slow {
+      animation: pulse-slow 1.2s infinite ease-in-out;
+    }
+
+    @media print {
+      @page {
+        margin: 12mm;
+      }
+
+      html,
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      header,
+      aside,
+      #lightboxModal,
+      .zoom-badge,
+      .print-hide {
+        display: none !important;
+      }
+
+      /* Pastikan konten utama melebar penuh tanpa kolom sidebar */
+      main {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+      }
+
+      /* Hilangkan efek transparan pada teks gradien */
+      .bg-clip-text,
+      .text-transparent {
+        color: #0f766e !important;
+        -webkit-text-fill-color: #0f766e !important;
+        background: none !important;
+      }
+
+      /* Semua container gelap diubah menjadi putih/terang bersih dengan border tipis */
+      section,
+      section > div,
+      .bg-\[\#131b2e\],
+      [class*="bg-slate-9"],
+      [class*="bg-slate-8"],
+      [class*="bg-gradient-"],
+      [class*="from-slate-"] {
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        background-image: none !important;
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+      }
+
+      /* Kotak catatan berwarna tetap lembut dan terbaca */
+      [class*="bg-amber-500"] {
+        background: #fffbeb !important;
+        border-color: #f59e0b !important;
+      }
+
+      [class*="bg-cyan-500"] {
+        background: #ecfeff !important;
+        border-color: #06b6d4 !important;
+      }
+
+      [class*="bg-teal-500"] {
+        background: #f0fdfa !important;
+        border-color: #14b8a6 !important;
+      }
+
+      [class*="bg-emerald-500"] {
+        background: #ecfdf5 !important;
+        border-color: #10b981 !important;
+      }
+
+      /* Paksa seluruh teks menjadi hitam/gelap yang kontras di kertas putih */
+      h1, h2, h3, h4, strong, b, summary, td, th, li, p, span, a, div {
+        color: #0f172a !important;
+      }
+
+      figcaption,
+      footer,
+      footer * {
+        color: #334155 !important;
+      }
+
+      code {
+        background: #f1f5f9 !important;
+        color: #0f766e !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 1px 4px;
+        border-radius: 4px;
+      }
+
+      /* Gambar & figur agar tidak terpotong di tengah halaman */
+      figure,
+      .guide-figure,
+      details {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      figure {
+        display: block !important;
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+
+      figure > div {
+        display: block !important;
+        background: #ffffff !important;
+        min-height: 0 !important;
+      }
+
+      figcaption {
+        display: block !important;
+        background: #f8fafc !important;
+        border-top: 1px solid #cbd5e1 !important;
+      }
+
+      figure img:not(.hidden) {
+        display: block !important;
+        max-height: 260px !important;
+        width: auto !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+      }
+
+      /* Tombol salin di dalam kotak URL disembunyikan saat print */
+      button {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body
+  class="bg-[#090d16] text-slate-100 min-h-screen font-sans antialiased flex flex-col selection:bg-teal-500 selection:text-white overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TOP NAVBAR -->
+  <!-- ===================================================================== -->
+  <header class="border-b border-slate-800/80 bg-slate-900/90 backdrop-blur-xl sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="../" class="flex items-center space-x-3 min-w-0 group">
+        <div
+          class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-teal-500 via-teal-400 to-cyan-400 flex items-center justify-center shadow-lg shadow-teal-500/25 flex-shrink-0 group-hover:scale-105 transition-transform">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-slate-950 font-black" fill="none" stroke="currentColor"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center space-x-2">
+            <span class="text-sm sm:text-base font-black tracking-tight text-white whitespace-nowrap">IoT
+              EcoSense</span>
+            <span
+              class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-teal-500/15 text-teal-300 border border-teal-500/30 whitespace-nowrap">
+              Panduan Resmi
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 truncate">Buku Petunjuk Aktivasi &amp; Penggunaan Mandiri</p>
+        </div>
+      </a>
+
+      <!-- Actions -->
+      <div class="flex items-center space-x-2 flex-shrink-0">
+        <button type="button" onclick="printGuide()"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition text-xs font-semibold"
+          title="Cetak atau simpan sebagai PDF">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Cetak / PDF</span>
+        </button>
+
+        <a href="../"
+          class="inline-flex items-center space-x-1.5 px-3 py-2 sm:px-4 sm:py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs shadow-md shadow-teal-700/20 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span>Buka Dashboard</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Horizontal Quick Jump Bar -->
+    <div class="lg:hidden border-t border-slate-800/80 bg-slate-900/70 px-3 py-2 overflow-x-auto no-scrollbar">
+      <div class="flex items-center space-x-1.5 text-[11px] whitespace-nowrap">
+        <a href="#keunggulan"
+          class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-300 hover:text-teal-300 border border-slate-700/70">1.
+          Keunggulan</a>
+        <a href="#paket"
+          class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-300 hover:text-teal-300 border border-slate-700/70">2.
+          Pengenalan Unit</a>
+        <a href="#langkah-1"
+          class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-300 hover:text-teal-300 border border-slate-700/70">3.
+          Database</a>
+        <a href="#langkah-2"
+          class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-300 hover:text-teal-300 border border-slate-700/70">4.
+          Hubungkan WiFi</a>
+        <a href="#langkah-3"
+          class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-300 hover:text-teal-300 border border-slate-700/70">5.
+          Aktivasi Web</a>
+        <a href="#langkah-4"
+          class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-300 hover:text-teal-300 border border-slate-700/70">6.
+          Fitur Dashboard</a>
+        <a href="#led"
+          class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-300 hover:text-teal-300 border border-slate-700/70">7.
+          Arti LED</a>
+        <a href="#reset-wifi"
+          class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-300 hover:text-teal-300 border border-slate-700/70">8.
+          Reset WiFi</a>
+        <a href="#faq"
+          class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-300 hover:text-teal-300 border border-slate-700/70">9.
+          FAQ</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HERO BANNER -->
+  <!-- ===================================================================== -->
+  <div class="border-b border-slate-800/80 bg-gradient-to-b from-slate-900/90 via-[#0d1424] to-[#090d16]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div class="max-w-3xl space-y-3">
+        <div
+          class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-300 text-xs font-semibold">
+          <span>📘</span>
+          <span>PANDUAN PENGGUNA (USER MANUAL)</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight">
+          Sistem Monitoring Suhu &amp; Kelembaban <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-400">IoT EcoSense</span>
+        </h1>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Selamat datang di <strong>IoT EcoSense</strong>! Halaman ini adalah panduan resmi langkah demi langkah untuk
+          mengaktifkan, menghubungkan, dan memantau alat IoT EcoSense Anda secara mandiri dengan mudah dan aman.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-2 text-xs print-hide">
+          <a href="#langkah-1"
+            class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold shadow-lg shadow-teal-700/20 transition">
+            Mulai Setup (Langkah 1) &rarr;
+          </a>
+          <a href="#faq"
+            class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700 transition">
+            Lihat FAQ &amp; Kendala
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. MAIN CONTENT WITH STICKY SIDEBAR TOC -->
+  <!-- ===================================================================== -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Sidebar TOC (Desktop) -->
+      <aside class="hidden lg:block lg:col-span-3 sticky top-24">
+        <div class="bg-[#131b2e] border border-slate-800 rounded-2xl p-4 space-y-3 shadow-xl">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400 px-2 flex items-center gap-2">
+            <span>📋</span>
+            <span>Daftar Isi</span>
+          </div>
+          <nav id="desktopToc" class="space-y-1 text-xs">
+            <a href="#keunggulan"
+              class="toc-link block px-3 py-2 rounded-xl border border-transparent text-slate-300 hover:bg-slate-800/70 hover:text-white transition">1.
+              Keunggulan &amp; Privasi Data</a>
+            <a href="#paket"
+              class="toc-link block px-3 py-2 rounded-xl border border-transparent text-slate-300 hover:bg-slate-800/70 hover:text-white transition">2.
+              Isi Paket &amp; Pengenalan Unit</a>
+            <a href="#langkah-1"
+              class="toc-link block px-3 py-2 rounded-xl border border-transparent text-slate-300 hover:bg-slate-800/70 hover:text-white transition">3.
+              Langkah 1: Database Pribadi</a>
+            <a href="#langkah-2"
+              class="toc-link block px-3 py-2 rounded-xl border border-transparent text-slate-300 hover:bg-slate-800/70 hover:text-white transition">4.
+              Langkah 2: Koneksi WiFi Alat</a>
+            <a href="#langkah-3"
+              class="toc-link block px-3 py-2 rounded-xl border border-transparent text-slate-300 hover:bg-slate-800/70 hover:text-white transition">5.
+              Langkah 3: Aktivasi Dashboard</a>
+            <a href="#langkah-4"
+              class="toc-link block px-3 py-2 rounded-xl border border-transparent text-slate-300 hover:bg-slate-800/70 hover:text-white transition">6.
+              Langkah 4: Fitur Dashboard</a>
+            <a href="#led"
+              class="toc-link block px-3 py-2 rounded-xl border border-transparent text-slate-300 hover:bg-slate-800/70 hover:text-white transition">7.
+              Arti Indikator Lampu LED</a>
+            <a href="#reset-wifi"
+              class="toc-link block px-3 py-2 rounded-xl border border-transparent text-slate-300 hover:bg-slate-800/70 hover:text-white transition">8.
+              Ganti WiFi / Reset Alat</a>
+            <a href="#faq"
+              class="toc-link block px-3 py-2 rounded-xl border border-transparent text-slate-300 hover:bg-slate-800/70 hover:text-white transition">9.
+              Tanya Jawab (FAQ)</a>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Guide Sections -->
+      <main class="lg:col-span-9 space-y-8">
+
+        <!-- SECTION 1: KEUNGGULAN -->
+        <section id="keunggulan"
+          class="bg-[#131b2e] border border-slate-800 rounded-3xl p-5 sm:p-7 space-y-5 shadow-xl">
+          <div class="flex items-center space-x-3">
+            <span
+              class="w-8 h-8 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-300 font-black text-sm flex items-center justify-center flex-shrink-0">1</span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">Keunggulan Sistem Mandiri &amp; Privasi Data</h2>
+          </div>
+          <p class="text-sm text-slate-300">Alat ini dirancang dengan arsitektur <strong class="text-white">Serverless
+              Pribadi</strong>:</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+              <div class="text-lg">🔒</div>
+              <h3 class="font-bold text-white text-sm">100% Privasi Terjamin</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Seluruh data suhu, kelembaban, dan rekaman riwayat tersimpan langsung di akun Google Drive pribadi Anda.
+                Tidak ada pihak lain (termasuk penjual atau konsumen lain) yang dapat melihat data ruangan Anda.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+              <div class="text-lg">💰</div>
+              <h3 class="font-bold text-white text-sm">Bebas Biaya Bulanan (Rp 0)</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Memanfaatkan cloud gratis resmi dari Google Spreadsheet, sehingga Anda tidak perlu membayar biaya
+                langganan server bulanan sepeser pun.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+              <div class="text-lg">📊</div>
+              <h3 class="font-bold text-white text-sm">Laporan Terbuka</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Data di Google Spreadsheet dapat Anda buka langsung, dicetak, diekspor ke Excel, atau diolah
+                sewaktu-waktu.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: PAKET & PENGENALAN UNIT -->
+        <section id="paket" class="bg-[#131b2e] border border-slate-800 rounded-3xl p-5 sm:p-7 space-y-5 shadow-xl">
+          <div class="flex items-center space-x-3">
+            <span
+              class="w-8 h-8 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-300 font-black text-sm flex items-center justify-center flex-shrink-0">2</span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">Isi Dalam Paket Penjualan &amp; Pengenalan Unit</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <p class="text-sm text-slate-300">Sebelum memulai, pastikan paket produk Anda berisi:</p>
+              <ol class="space-y-2.5 text-sm text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <span
+                    class="w-5 h-5 rounded-full bg-teal-500/20 text-teal-300 text-xs font-bold flex items-center justify-center mt-0.5 flex-shrink-0">1</span>
+                  <span><strong class="text-white">Unit Utama Sensor IoT EcoSense</strong> (Modul Mikrokontroler +
+                    Sensor Suhu &amp; Kelembaban DHT22).</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span
+                    class="w-5 h-5 rounded-full bg-teal-500/20 text-teal-300 text-xs font-bold flex items-center justify-center mt-0.5 flex-shrink-0">2</span>
+                  <span><strong class="text-white">Tautan / Link Panduan &amp; Aktivasi Online</strong> (panduan diakses
+                    langsung melalui URL web ini, tanpa buku cetak).</span>
+                </li>
+              </ol>
+
+              <div
+                class="p-3.5 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-xs text-slate-200 leading-relaxed space-y-2">
+                <div class="font-bold text-cyan-300">🎯 Rentang Ukur &amp; Toleransi Sensor (DHT22)</div>
+                <ul class="space-y-1 text-slate-300">
+                  <li>• <strong class="text-white">Rentang Ukur Suhu:</strong> <strong class="text-white">0&deg;C
+                      &ndash; 80&deg;C</strong> (toleransi pembacaan <strong
+                      class="text-white">&plusmn;1&deg;C</strong>).</li>
+                  <li>• <strong class="text-white">Rentang Ukur Kelembaban (RH):</strong> <strong class="text-white">0%
+                      &ndash; 100% RH</strong> (toleransi pembacaan <strong class="text-white">&plusmn;5% RH</strong>).
+                  </li>
+                </ul>
+              </div>
+
+              <div
+                class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
+                <strong class="text-amber-300">⚡ Catatan Daya:</strong> Gunakan kabel daya USB serta adaptor charger HP
+                (5V / 1A atau 5V / 2A) atau port USB yang stabil
+                untuk menyalakan alat.
+              </div>
+            </div>
+
+            <div class="md:col-span-5">
+              <div class="guide-figure" data-img="gambar-1"
+                data-caption="Gambar 1. Unit utama IoT EcoSense: Port daya USB di sisi atas, lampu indikator LED hijau (kotak merah), dan kisi sensor suhu &amp; kelembaban berwarna putih di bagian depan.">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: LANGKAH 1 -->
+        <section id="langkah-1" class="bg-[#131b2e] border border-slate-800 rounded-3xl p-5 sm:p-7 space-y-6 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-3">
+              <span
+                class="w-8 h-8 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-300 font-black text-sm flex items-center justify-center flex-shrink-0">3</span>
+              <h2 class="text-lg sm:text-xl font-bold text-white">Langkah 1: Membuat Database Pribadi (Google
+                Spreadsheet)</h2>
+            </div>
+            <span
+              class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold">
+              ⏱ Estimasi: 2 menit (1x seumur hidup)
+            </span>
+          </div>
+
+          <p class="text-sm text-slate-300">Untuk menampung data sensor, Anda cukup membuat salinan template database
+            Google Spreadsheet yang telah kami sediakan:</p>
+
+          <!-- Substep A -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-4">
+            <h3 class="text-base font-bold text-teal-300">A. Salin Template Database</h3>
+            <ol class="space-y-3 text-sm text-slate-300 list-decimal list-inside">
+              <li>
+                Buka browser di Laptop, Komputer, atau HP Anda, lalu buka tautan salinan template berikut:
+                <div
+                  class="mt-2 p-3 rounded-xl bg-slate-950 border border-slate-700/80 flex items-center justify-between gap-2">
+                  <code id="templateSheetUrlDisplay"
+                    class="text-xs font-mono text-teal-300 break-all">https://docs.google.com/spreadsheets/d/1-EJfFR9YpotVzl6dGRSKxKJp-sgA9IcfHe2ORWCDTS4/copy</code>
+                  <button type="button" onclick="copyTextFromEl('templateSheetUrlDisplay', this)"
+                    class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 flex-shrink-0 transition">Salin</button>
+                </div>
+              </li>
+              <li>Anda akan diarahkan ke halaman Google. Klik tombol biru: <strong class="text-white">"Buat
+                  salinan"</strong> (<em>Make a copy</em>).</li>
+              <li>File Spreadsheet baru otomatis tersimpan di Google Drive akun Google Anda sendiri. Anda bebas
+                mengganti nama file spreadsheet tersebut (misalnya: <em>Data Suhu Toko Saya</em>).</li>
+            </ol>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+              <div class="guide-figure" data-img="gambar-2a"
+                data-caption="Gambar 2a. Klik tombol biru 'Buat salinan' pada halaman template."></div>
+              <div class="guide-figure" data-img="gambar-2b"
+                data-caption="Gambar 2b. Tampilan Spreadsheet salinan Anda; klik menu 'Ekstensi' untuk lanjut."></div>
+            </div>
+          </div>
+
+          <!-- Substep B -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-4">
+            <h3 class="text-base font-bold text-teal-300">B. Publikasikan Script Server (Deploy Web App)</h3>
+            <ol class="space-y-4 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="font-bold text-teal-400">1.</span>
+                <span>Pada Google Spreadsheet yang baru saja Anda salin, klik menu di bagian atas: <strong
+                    class="text-white">Ekstensi</strong> (<em>Extensions</em>) &rarr; <strong class="text-white">Apps
+                    Script</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-bold text-teal-400">2.</span>
+                <span>Tab baru editor skrip akan terbuka. Tunggu beberapa detik hingga proses memuat selesai.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-bold text-teal-400">3.</span>
+                <span>Di pojok kanan atas, klik tombol biru <strong class="text-white">Terapkan</strong>
+                  (<em>Deploy</em>) &rarr; pilih <strong class="text-white">Penerapan baru / Deployment baru</strong>
+                  (<em>New deployment</em>).</span>
+              </li>
+            </ol>
+
+            <div class="guide-figure" data-img="gambar-3"
+              data-caption="Gambar 3. Pada editor Apps Script, klik tombol biru 'Terapkan' di pojok kanan atas lalu pilih 'Deployment baru'.">
+            </div>
+
+            <div class="space-y-3 text-sm text-slate-300 pt-2">
+              <div class="flex items-start gap-2.5">
+                <span class="font-bold text-teal-400">4.</span>
+                <div class="space-y-2 flex-1">
+                  <p>Pada jendela yang muncul, periksa pengaturan berikut:</p>
+                  <ul class="space-y-1.5 text-xs sm:text-sm bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
+                    <li>• <strong class="text-white">Jenis:</strong> Klik ikon roda gigi &rarr; pilih <strong
+                        class="text-white">Aplikasi Web</strong> (<em>Web app</em>).</li>
+                    <li>• <strong class="text-white">Deskripsi:</strong> Ketik <em>Server IoT EcoSense</em> (opsional).
+                    </li>
+                    <li>• <strong class="text-white">Jalankan sebagai (Execute as):</strong> <strong
+                        class="text-white">Saya (email Anda)</strong> (<em>Me</em>).</li>
+                    <li class="text-amber-300">• <strong>Yang memiliki akses (Who has access):</strong> <strong>Siapa
+                        saja (Anyone)</strong> &larr; PENTING! Wajib pilih "Siapa saja" agar alat ESP dan Web dapat
+                      mengirim serta membaca data.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="font-bold text-teal-400">5.</span>
+                <span>Klik tombol <strong class="text-white">Terapkan</strong> (<em>Deploy</em>).</span>
+              </div>
+            </div>
+
+            <div class="guide-figure" data-img="gambar-4"
+              data-caption="Gambar 4. Pastikan 'Jalankan sebagai' disetel ke 'Saya' dan 'Yang memiliki akses' wajib dipilih 'Siapa saja', lalu klik 'Terapkan'.">
+            </div>
+
+            <div class="space-y-3 text-sm text-slate-300 pt-2">
+              <div class="flex items-start gap-2.5">
+                <span class="font-bold text-teal-400">6.</span>
+                <div class="space-y-1.5">
+                  <p>Jika muncul jendela izin keamanan Google:</p>
+                  <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm text-slate-300">
+                    <li>Klik <strong class="text-white">Izinkan akses / Beri Akses</strong> (<em>Authorize access</em>)
+                      &rarr; Pilih akun Google Anda.</li>
+                    <li>Jika muncul peringatan <em>"Google hasn't verified this app"</em>, klik tautan kecil di bawah:
+                      <strong class="text-white">Advanced</strong> (<em>Lanjutan</em>) &rarr; klik <strong
+                        class="text-white">Go to Untitled project / IoT EcoSense (unsafe)</strong> &rarr; klik <strong
+                        class="text-white">Allow</strong> (<em>Izinkan</em>).
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="guide-figure" data-img="gambar-5a"
+                data-caption="Gambar 5a. Klik tombol biru 'Izinkan akses' untuk memberikan izin skrip mengakses Spreadsheet pribadi Anda.">
+              </div>
+              <div class="guide-figure" data-img="gambar-5b"
+                data-caption="Gambar 5b. Jika muncul peringatan Google, klik tautan 'Advanced' di kiri bawah."></div>
+              <div class="guide-figure" data-img="gambar-5c"
+                data-caption="Gambar 5c. Selanjutnya klik 'Go to Untitled project (unsafe)' lalu klik 'Allow'."></div>
+            </div>
+
+            <div class="space-y-3 text-sm text-slate-300 pt-2">
+              <div class="flex items-start gap-2.5">
+                <span class="font-bold text-teal-400">7.</span>
+                <div class="space-y-1.5">
+                  <p>Klik tombol <strong class="text-white">Salin</strong> pada bagian <strong class="text-white">Aplikasi web &rarr; URL</strong> (yang diawali <code class="px-1.5 py-0.5 rounded bg-slate-800 text-teal-300 text-xs">https://script.google.com/...</code> dan berakhiran <code class="px-1.5 py-0.5 rounded bg-slate-800 text-teal-300 text-xs">/exec</code>).</p>
+                  <p class="text-xs text-amber-300 font-semibold">⚠️ Penting: Pastikan yang disalin adalah <u>URL Aplikasi web</u>, BUKAN <em>ID Penerapan</em> di bagian atas!</p>
+                  <p class="text-xs text-slate-400">Contoh format URL: <code
+                      class="text-teal-300">https://script.google.com/macros/s/AKfycb.../exec</code></p>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="font-bold text-teal-400">8.</span>
+                <span><strong class="text-white">Simpan URL ini di catatan HP/Laptop Anda</strong> (lalu klik <strong>Selesai</strong>). URL inilah "kunci server" pribadi Anda — jaga kerahasiaannya dan jangan bagikan ke orang lain.</span>
+              </div>
+            </div>
+
+            <div class="max-w-xl">
+              <div class="guide-figure" data-img="gambar-5d"
+                data-caption="Gambar 5d. Klik 'Salin' di bagian 'Aplikasi web → URL' (bukan 'ID Penerapan'), lalu klik 'Selesai'."></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: LANGKAH 2 -->
+        <section id="langkah-2" class="bg-[#131b2e] border border-slate-800 rounded-3xl p-5 sm:p-7 space-y-6 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-3">
+              <span
+                class="w-8 h-8 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-300 font-black text-sm flex items-center justify-center flex-shrink-0">4</span>
+              <h2 class="text-lg sm:text-xl font-bold text-white">Langkah 2: Menghubungkan Alat ke WiFi Rumah/Kantor
+              </h2>
+            </div>
+            <span
+              class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-[11px] font-semibold">
+              📱 Tanpa install aplikasi — cukup pakai HP / Laptop
+            </span>
+          </div>
+
+          <ol class="space-y-3 text-sm text-slate-300">
+            <li class="flex items-start gap-2.5">
+              <span class="font-bold text-teal-400">1.</span>
+              <span>Hubungkan alat IoT EcoSense ke adaptor charger HP menggunakan kabel USB.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-bold text-teal-400">2.</span>
+              <span>Lampu LED pada alat akan berkedip pelan menandakan alat dalam mode siap konfigurasi (<em>Captive
+                  Portal</em>).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-bold text-teal-400">3.</span>
+              <div class="space-y-1">
+                <p>Buka menu <strong class="text-white">Pengaturan WiFi</strong> pada HP atau Laptop Anda:</p>
+                <ul class="list-disc list-inside text-xs sm:text-sm text-slate-300 space-y-1">
+                  <li>Cari dan sambungkan ke WiFi bernama: <code
+                      class="px-1.5 py-0.5 rounded bg-slate-800 text-teal-300 font-bold">EcoSense-Setup</code> (atau
+                    nama yang berakhiran kode alat, contoh: <code class="text-slate-200">EcoSense-Setup-54312C</code>).
+                  </li>
+                  <li>WiFi ini tidak menggunakan password (<em>Open Network</em>).</li>
+                </ul>
+              </div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-bold text-teal-400">4.</span>
+              <div class="space-y-1.5">
+                <p>Setelah terhubung, layar <strong class="text-white">Portal Konfigurasi IoT EcoSense</strong> akan
+                  otomatis muncul.</p>
+                <ul class="list-disc list-inside text-xs sm:text-sm text-slate-300 space-y-1">
+                  <li><strong class="text-white">Jika lewat Browser Laptop (Chrome/Edge):</strong> Kadang muncul layar
+                    Windows <em>msftconnecttest.com</em> bertuliskan <em>"This site doesn't support a secure
+                      connection"</em>. Ini sangat normal. Cukup klik tombol <strong class="text-teal-300">Continue to
+                      site</strong>, atau buka tab baru dan ketik langsung: <code
+                      class="px-1.5 py-0.5 rounded bg-slate-800 text-teal-300">http://192.168.4.1</code>.</li>
+                  <li><strong class="text-white">Jika lewat HP:</strong> Biasanya langsung muncul notifikasi popup
+                    <em>"Masuk ke jaringan WiFi"</em>.
+                  </li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="guide-figure" data-img="gambar-6a"
+              data-caption="Gambar 6a. Pilih dan sambungkan ke jaringan WiFi 'EcoSense-Setup' (tanpa password)."></div>
+            <div class="guide-figure" data-img="gambar-6b"
+              data-caption="Gambar 6b. Jika muncul layar msftconnecttest di laptop, klik 'Continue to site' (atau buka 192.168.4.1).">
+            </div>
+          </div>
+
+          <div class="space-y-3 text-sm text-slate-300 pt-2">
+            <div class="flex items-start gap-2.5">
+              <span class="font-bold text-teal-400">5.</span>
+              <div class="space-y-2 flex-1">
+                <p>Pada halaman portal (<code class="text-teal-300">192.168.4.1</code>), isi formulir berikut:</p>
+                <ul class="space-y-1.5 text-xs sm:text-sm bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
+                  <li>• <strong class="text-white">Pilih WiFi Sekitar / WiFi SSID:</strong> Pilih atau ketik nama WiFi
+                    rumah / kantor Anda (Pastikan frekuensi <strong class="text-amber-300">2.4 GHz</strong>).</li>
+                  <li>• <strong class="text-white">Password WiFi:</strong> Masukkan kata sandi WiFi Anda.</li>
+                  <li>• <strong class="text-white">Device ID (Identitas Alat):</strong> Beri nama ruangan lokasi alat
+                    akan dipasang (misal: <em>Ruang Server</em>, <em>Kamar Utama</em>, <em>Gudang Obat</em>, dll.), atau
+                    biarkan default.</li>
+                  <li>• <strong class="text-white">Google Apps Script URL:</strong> Tempelkan (<em>paste</em>) URL Web
+                    App yang Anda dapatkan dari Langkah 1.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="font-bold text-teal-400">6.</span>
+              <span>Klik tombol hijau: <strong class="text-white">"SIMPAN &amp; HUBUNGKAN"</strong>.</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="font-bold text-teal-400">7.</span>
+              <span>Muncul pesan <strong class="text-emerald-300">"✓ Berhasil Disimpan!"</strong> dan alat akan restart
+                otomatis. Lampu LED akan berkedip <strong>2 kali</strong> tanda alat berhasil tersambung ke internet dan
+                siap mengirim data!</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="guide-figure" data-img="gambar-7a"
+              data-caption="Gambar 7a. Isi SSID WiFi, Password, Device ID, dan URL Apps Script lalu klik 'SIMPAN & HUBUNGKAN'.">
+            </div>
+            <div class="guide-figure" data-img="gambar-7b"
+              data-caption="Gambar 7b. Konfirmasi pengaturan berhasil disimpan; alat akan restart dan terhubung ke WiFi Anda.">
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: LANGKAH 3 -->
+        <section id="langkah-3" class="bg-[#131b2e] border border-slate-800 rounded-3xl p-5 sm:p-7 space-y-6 shadow-xl">
+          <div class="flex items-center space-x-3">
+            <span
+              class="w-8 h-8 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-300 font-black text-sm flex items-center justify-center flex-shrink-0">5</span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">Langkah 3: Membuka &amp; Mengaktifkan Dashboard Web</h2>
+          </div>
+
+          <p class="text-sm text-slate-300">
+            Semua konsumen menggunakan <strong class="text-white">1 alamat link website dashboard utama yang
+              sama</strong>, namun masing-masing hanya akan melihat data dari alat miliknya sendiri:
+          </p>
+
+          <div
+            class="p-4 rounded-2xl bg-teal-500/10 border border-teal-500/30 text-xs sm:text-sm text-slate-200 space-y-1.5">
+            <div class="font-bold text-teal-300">💡 PENTING: Apakah setiap perangkat (Laptop / HP) harus memasukkan URL?
+            </div>
+            <ul class="list-disc list-inside space-y-1 text-slate-300">
+              <li><strong class="text-white">HANYA 1 KALI SAJA per perangkat.</strong> Begitu tersimpan, browser di
+                perangkat tersebut akan mengingatnya selamanya. Anda tidak perlu memasukkan URL lagi saat membukanya di
+                kemudian hari.</li>
+              <li>Jika Anda ingin membuka di HP tanpa perlu mengetik/copy URL yang panjang, gunakan <strong
+                  class="text-white">Scan QR Code</strong> atau <strong class="text-white">Magic Link</strong> di bawah
+                ini!</li>
+            </ul>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Cara 1 -->
+            <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2.5">
+              <div class="text-xs font-bold text-teal-400 uppercase tracking-wider">Cara 1 (Laptop / PC)</div>
+              <h3 class="font-bold text-white text-sm">Melalui Menu Pengaturan Web</h3>
+              <ol class="space-y-1.5 text-xs text-slate-300 list-decimal list-inside leading-relaxed">
+                <li>Buka link web dashboard: <code id="dashboardUrlInline"
+                    class="text-teal-300 break-all">https://iot-suhu.ugijunkies.workers.dev</code>.</li>
+                <li>Saat pertama kali dibuka di perangkat baru, jendela <strong class="text-white">Pengaturan Sistem
+                    &amp; Server</strong> akan terbuka otomatis.</li>
+                <li>Tempelkan URL Web App Anda ke kotak <strong class="text-white">Google Apps Script Web App
+                    URL</strong>.</li>
+                <li>Klik tombol <strong class="text-white">Simpan Pengaturan</strong>.</li>
+                <li>Status di bagian atas akan berubah menjadi hijau: <strong class="text-emerald-300">Cloud Sync
+                    (Live)</strong> dan data Anda langsung dimuat selamanya.</li>
+              </ol>
+            </div>
+
+            <!-- Cara 2 -->
+            <div class="p-4 rounded-2xl bg-slate-900/70 border border-teal-500/30 space-y-2.5">
+              <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Cara 2 (Paling Cepat)</div>
+              <h3 class="font-bold text-white text-sm">Scan QR Code dari Laptop ke HP</h3>
+              <ol class="space-y-1.5 text-xs text-slate-300 list-decimal list-inside leading-relaxed">
+                <li>Di laptop yang sudah terhubung, klik tombol <strong class="text-white">Buka di HP</strong> di bagian
+                  atas (atau tombol <strong class="text-white">Buka QR &raquo;</strong> di menu Pengaturan).</li>
+                <li>Sebuah jendela <strong class="text-white">Buka Dashboard di HP</strong> berisi QR Code akan muncul
+                  di layar laptop.</li>
+                <li>Buka <strong class="text-white">Kamera HP</strong> Anda dan arahkan ke layar laptop, lalu klik
+                  tautan yang muncul. Dashboard langsung terbuka dan tersimpan permanen di HP Anda!</li>
+              </ol>
+            </div>
+
+            <!-- Cara 3 -->
+            <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2.5">
+              <div class="text-xs font-bold text-cyan-400 uppercase tracking-wider">Cara 3 (WhatsApp / Chat)</div>
+              <h3 class="font-bold text-white text-sm">Menggunakan Magic Link 1-Klik</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Anda juga dapat menyalin tautan Magic Link dari jendela yang sama (atau membuatnya dengan format di
+                bawah) lalu mengirimkannya ke WhatsApp HP Anda:
+              </p>
+              <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                <code id="magicLinkDisplay"
+                  class="text-[11px] font-mono text-teal-300 break-all">https://iot-suhu.ugijunkies.workers.dev/?gas=[TEMPEL_URL_WEB_APP_ANDA_DI_SINI]</code>
+              </div>
+              <p class="text-[11px] text-slate-400 leading-relaxed">
+                Saat diklik sekali di HP, sistem web langsung mengenali, menyimpannya permanen di HP, dan data Anda
+                langsung tampil!
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="guide-figure" data-img="gambar-8a"
+              data-caption="Gambar 8a. Tempelkan URL Web App pada 'Pengaturan Sistem & Server' lalu klik 'Simpan Pengaturan'.">
+            </div>
+            <div class="guide-figure" data-img="gambar-8b"
+              data-caption="Gambar 8b. Fitur 'Buka Dashboard di HP': Scan QR Code via kamera HP atau klik 'Kirim ke WhatsApp'.">
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6: LANGKAH 4 -->
+        <section id="langkah-4" class="bg-[#131b2e] border border-slate-800 rounded-3xl p-5 sm:p-7 space-y-6 shadow-xl">
+          <div class="flex items-center space-x-3">
+            <span
+              class="w-8 h-8 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-300 font-black text-sm flex items-center justify-center flex-shrink-0">6</span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">Langkah 4: Panduan Fitur Dashboard Web</h2>
+          </div>
+
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Setelah pengaturan tersimpan, dashboard akan menampilkan status <strong class="text-emerald-300">Cloud Sync
+              (Live)</strong> (jika alat belum dinyalakan akan tampil status <em>Database Terhubung - Menunggu Alat
+              Pertama</em>, dan begitu alat aktif mengirim data, kartu metrik serta grafik akan langsung muncul secara
+            otomatis):
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="guide-figure" data-img="gambar-9a"
+              data-caption="Gambar 9a. Status awal setelah database terhubung sebelum alat pertama mengirimkan data.">
+            </div>
+            <div class="guide-figure" data-img="gambar-9b"
+              data-caption="Gambar 9b. Tampilan Dashboard Live saat alat aktif: kartu suhu, kelembaban, kenyamanan udara, dan grafik tren.">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+              <h3 class="font-bold text-teal-300 text-sm">1. Kartu Ringkasan Ruangan (Multi-Room &amp; Single Room)</h3>
+              <ul class="list-disc list-inside space-y-1 text-xs text-slate-300 leading-relaxed">
+                <li>Menampilkan suhu real-time (°C), kelembaban (%RH), indeks kenyamanan udara (<em>Heat Index</em>
+                  &amp; <em>Dew Point</em>), waktu pembaruan terakhir, serta status kenyamanan (<em>Normal</em> atau
+                  <em>Warning</em>).
+                </li>
+                <li><strong class="text-white">Indikator Online / Offline:</strong> Mengetahui apakah alat sedang aktif
+                  mengirim data atau sedang mati listrik.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+              <h3 class="font-bold text-teal-300 text-sm">2. Grafik Tren Telemetri Realtime</h3>
+              <ul class="list-disc list-inside space-y-1 text-xs text-slate-300 leading-relaxed">
+                <li>Menampilkan riwayat pergerakan suhu dan kelembaban secara visual (<em>Dual Y-Axis</em>).</li>
+                <li><strong class="text-white">Pilihan Data:</strong> Pilih melihat <strong>15 Data</strong>, <strong>30
+                    Data</strong>, <strong>50 Data</strong>, atau <strong>100 Data</strong> terakhir.</li>
+                <li><strong class="text-white">Tombol Mode Luas &amp; Ciutkan (Toggle):</strong> Klik tombol di samping
+                  kanan judul grafik untuk memperluas atau melipat tampilan grafik sesuai kenyamanan layar Anda.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+              <h3 class="font-bold text-teal-300 text-sm">3. Kelola Ruangan &amp; Ambang Batas Alarm</h3>
+              <ul class="list-disc list-inside space-y-1 text-xs text-slate-300 leading-relaxed">
+                <li><strong class="text-white">Ubah Nama Ruangan:</strong> Ganti nama alias alat kapan saja melalui
+                  tombol <em>Kelola Ruangan</em> / Gear ⚙ (misal: dari <em>Alat #1</em> menjadi <em>Laboratorium
+                    QC</em>).</li>
+                <li><strong class="text-white">Atur Batas Suhu &amp; Kelembaban:</strong> Tentukan batas aman minimum
+                  dan maksimum. Jika terlampaui, dashboard menampilkan peringatan merah dan membunyikan audio alert.
+                </li>
+                <li><strong class="text-white">Interval Kirim Alat:</strong> Atur seberapa sering alat mengirim data
+                  (misal: 15 detik, 30 detik, atau 60 detik).</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+              <h3 class="font-bold text-teal-300 text-sm">4. Filter Riwayat &amp; Ekspor Laporan Excel (.xlsx)</h3>
+              <ul class="list-disc list-inside space-y-1 text-xs text-slate-300 leading-relaxed">
+                <li><strong class="text-white">Filter Ruangan &amp; Status:</strong> Saring ruangan tertentu atau data
+                  normal/warning saja.</li>
+                <li><strong class="text-white">Filter Waktu &amp; Pencarian Instan:</strong> Pilih <em>Semua Data</em>,
+                  <em>Hari Ini</em>, <em>Kemarin</em>, <em>7 Hari Terakhir</em>, atau <em>Pilih Tanggal Tertentu</em>.
+                </li>
+                <li><strong class="text-white">Tombol "Unduh XLSX":</strong> Unduh seluruh data hasil filter langsung ke
+                  file Microsoft Excel (<code>.xlsx</code>) lengkap dengan kolom rapi untuk arsip atau audit.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-2">
+            <h3 class="font-bold text-emerald-300 text-sm">5. Sistem Bebas Perawatan: Auto-Replace FIFO (Tanpa Perlu
+              Hapus Manual)</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Database Google Spreadsheet Anda dilengkapi teknologi <strong>Auto-FIFO (First-In, First-Out)</strong>
+              dengan kapasitas ideal <strong>10.000 data riwayat</strong>. Jika kapasitas mencapai batas, sistem
+              otomatis menimpa baris terlama dengan data terbaru sehingga alat terus merekam 24 jam nonstop tanpa macet.
+              Di dashboard terdapat indikator kapasitas dan pengingat ramah saat kapasitas mencapai <strong>&ge;
+                80%</strong> agar Anda dapat mengunduh arsip Excel terlebih dahulu bila perlu.
+            </p>
+          </div>
+        </section>
+
+        <!-- SECTION 7: INDIKATOR LED -->
+        <section id="led" class="bg-[#131b2e] border border-slate-800 rounded-3xl p-5 sm:p-7 space-y-5 shadow-xl">
+          <div class="flex items-center space-x-3">
+            <span
+              class="w-8 h-8 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-300 font-black text-sm flex items-center justify-center flex-shrink-0">7</span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">Arti Indikator Lampu LED pada Alat</h2>
+          </div>
+
+          <p class="text-sm text-slate-300">
+            Alat dilengkapi teknologi <strong class="text-white">Heartbeat Activity Pulse</strong> yang hemat daya,
+            tidak membuat alat panas, dan memberikan informasi diagnostik yang akurat (posisi lampu LED dapat dilihat
+            pada <a href="#paket" class="text-teal-400 hover:underline">Gambar 1</a>):
+          </p>
+
+          <div class="overflow-x-auto rounded-2xl border border-slate-800">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead class="bg-slate-900/90 text-slate-400 uppercase text-[11px] border-b border-slate-800">
+                <tr>
+                  <th class="px-4 py-3 font-semibold">Pola Nyala Lampu</th>
+                  <th class="px-4 py-3 font-semibold">Status Alat</th>
+                  <th class="px-4 py-3 font-semibold">Keterangan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70 bg-slate-950/40">
+                <tr class="hover:bg-slate-800/30">
+                  <td class="px-4 py-3 font-semibold text-white">
+                    <span class="inline-flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+                      Kedip 2x manis saat baru dicolok
+                    </span>
+                  </td>
+                  <td class="px-4 py-3"><span
+                      class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold">WiFi
+                      Terhubung</span></td>
+                  <td class="px-4 py-3 text-slate-300">Alat sukses menyambung ke internet rumah/kantor Anda dan siap
+                    bekerja.</td>
+                </tr>
+                <tr class="hover:bg-slate-800/30">
+                  <td class="px-4 py-3 font-semibold text-white">
+                    <span class="inline-flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-teal-400 shadow-[0_0_8px_#2dd4bf]"></span>
+                      Menyala ~150 ms lalu mati (Denyut)
+                    </span>
+                  </td>
+                  <td class="px-4 py-3"><span
+                      class="px-2 py-0.5 rounded-full bg-teal-500/15 text-teal-300 border border-teal-500/30 text-xs font-bold">Kirim
+                      Data Sukses</span></td>
+                  <td class="px-4 py-3 text-slate-300">Sensor berhasil dibaca dan data sukses tersimpan di Google
+                    Spreadsheet Anda.</td>
+                </tr>
+                <tr class="hover:bg-slate-800/30">
+                  <td class="px-4 py-3 font-semibold text-white">
+                    <span class="inline-flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-slate-600 border border-slate-500"></span>
+                      Mati (Padam) di sela interval
+                    </span>
+                  </td>
+                  <td class="px-4 py-3"><span
+                      class="px-2 py-0.5 rounded-full bg-slate-700/50 text-slate-300 border border-slate-600/50 text-xs font-bold">Standby
+                      Normal</span></td>
+                  <td class="px-4 py-3 text-slate-300">Menjaga modul tetap dingin dan menghemat listrik (99% waktu dalam
+                    keadaan mati).</td>
+                </tr>
+                <tr class="hover:bg-slate-800/30">
+                  <td class="px-4 py-3 font-semibold text-white">
+                    <span class="inline-flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]"></span>
+                      Kedip cepat 3x berturut-turut
+                    </span>
+                  </td>
+                  <td class="px-4 py-3"><span
+                      class="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 text-xs font-bold">Peringatan
+                      Sensor</span></td>
+                  <td class="px-4 py-3 text-slate-300">Kabel sensor kendor atau sensor terganggu. Periksa soket sensor
+                    putih.</td>
+                </tr>
+                <tr class="hover:bg-slate-800/30">
+                  <td class="px-4 py-3 font-semibold text-white">
+                    <span class="inline-flex items-center gap-2">
+                      <span
+                        class="w-2.5 h-2.5 rounded-full bg-amber-400 led-pulse-slow shadow-[0_0_8px_#fbbf24]"></span>
+                      Kedip santai berulang (tiap 0.6 dtk)
+                    </span>
+                  </td>
+                  <td class="px-4 py-3"><span
+                      class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-bold">Mode
+                      Hotspot</span></td>
+                  <td class="px-4 py-3 text-slate-300">Alat memancarkan WiFi <code>EcoSense-Setup</code> karena belum
+                    ada WiFi atau reset ditekan.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 8: RESET WIFI -->
+        <section id="reset-wifi"
+          class="bg-[#131b2e] border border-slate-800 rounded-3xl p-5 sm:p-7 space-y-5 shadow-xl">
+          <div class="flex items-center space-x-3">
+            <span
+              class="w-8 h-8 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-300 font-black text-sm flex items-center justify-center flex-shrink-0">8</span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">Cara Ganti WiFi / Pindah Lokasi (Reset Alat)</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <p class="text-sm text-slate-300">Jika Anda mengganti modem/password WiFi, atau alat dipindahkan ke
+                gedung/rumah lain:</p>
+              <ol class="space-y-2.5 text-sm text-slate-300 list-decimal list-inside">
+                <li>Pastikan alat sedang menyala (tercolok daya USB).</li>
+                <li>Temukan lubang akses tombol <strong class="text-white">FLASH / BOOT</strong> pada bagian belakang
+                  boks alat (lihat panah merah pada Gambar 10).</li>
+                <li>Gunakan ujung pin/klip kertas (<em>SIM ejector</em>) untuk <strong class="text-white">menekan dan
+                    menahan tombol di dalam lubang tersebut selama 4 detik</strong>, lalu lepaskan.</li>
+                <li>Lampu LED akan berkedip santai berulang, menandakan memori WiFi lama telah dibersihkan.</li>
+                <li>Buka kembali HP Anda, sambungkan ke WiFi <code
+                    class="px-1.5 py-0.5 rounded bg-slate-800 text-teal-300">EcoSense-Setup</code>, lalu ulangi <a
+                    href="#langkah-2" class="text-teal-400 hover:underline font-semibold">Langkah 2</a> untuk memasukkan
+                  WiFi baru.</li>
+              </ol>
+
+              <div
+                class="p-3.5 rounded-2xl bg-teal-500/10 border border-teal-500/30 text-xs text-teal-200 leading-relaxed">
+                <strong>Catatan:</strong> Anda tidak perlu membuat Spreadsheet baru, cukup masukkan URL Apps Script lama
+                Anda.
+              </div>
+            </div>
+
+            <div class="md:col-span-5">
+              <div class="guide-figure" data-img="gambar-10"
+                data-caption="Gambar 10. Posisi lubang tombol Reset WiFi (ditunjuk panah merah) di bagian belakang unit IoT EcoSense.">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 9: FAQ -->
+        <section id="faq" class="bg-[#131b2e] border border-slate-800 rounded-3xl p-5 sm:p-7 space-y-5 shadow-xl">
+          <div class="flex items-center space-x-3">
+            <span
+              class="w-8 h-8 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-300 font-black text-sm flex items-center justify-center flex-shrink-0">9</span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">Tanya Jawab &amp; Solusi Kendala (FAQ)</h2>
+          </div>
+
+          <div class="space-y-3" id="faqContainer">
+            <details
+              class="group rounded-2xl bg-slate-900/70 border border-slate-800 open:border-teal-500/40 transition" open>
+              <summary
+                class="cursor-pointer list-none px-4 py-3.5 flex items-center justify-between gap-3 text-sm font-bold text-white">
+                <span>Q1: Mengapa status di dashboard web bertuliskan "Server Belum Diatur"?</span>
+                <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform flex-shrink-0" fill="none"
+                  stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </summary>
+              <div
+                class="px-4 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/80 pt-3">
+                <strong class="text-teal-300">Solusi:</strong> Buka menu pengaturan (ikon Gear ⚙ di kanan atas
+                dashboard), pastikan kotak <strong>Google Apps Script Web App URL</strong> telah terisi URL dari Langkah
+                1, lalu klik <strong>Simpan Pengaturan</strong>.
+              </div>
+            </details>
+
+            <details
+              class="group rounded-2xl bg-slate-900/70 border border-slate-800 open:border-teal-500/40 transition">
+              <summary
+                class="cursor-pointer list-none px-4 py-3.5 flex items-center justify-between gap-3 text-sm font-bold text-white">
+                <span>Q2: Mengapa status di web bertuliskan "Gagal Terhubung ke API" / "Offline"?</span>
+                <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform flex-shrink-0" fill="none"
+                  stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </summary>
+              <div
+                class="px-4 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/80 pt-3 space-y-1.5">
+                <p><strong class="text-amber-300">Penyebab umum:</strong> Saat melakukan Deploy di Google Apps Script
+                  (Langkah 1), opsi <em>Who has access</em> (Yang memiliki akses) belum disetel ke <strong>"Anyone"
+                    (Siapa saja)</strong>.</p>
+                <p><strong class="text-teal-300">Solusi:</strong> Buka Google Spreadsheet Anda &rarr; Ekstensi &rarr;
+                  Apps Script &rarr; Terapkan (<em>Deploy</em>) &rarr; Kelola Penerapan (<em>Manage deployments</em>)
+                  &rarr; Klik ikon pensil (<em>Edit</em>) &rarr; Ubah akses ke <strong>Anyone (Siapa saja)</strong>
+                  &rarr; Klik Deploy ulang.</p>
+              </div>
+            </details>
+
+            <details
+              class="group rounded-2xl bg-slate-900/70 border border-slate-800 open:border-teal-500/40 transition">
+              <summary
+                class="cursor-pointer list-none px-4 py-3.5 flex items-center justify-between gap-3 text-sm font-bold text-white">
+                <span>Q3: Apakah komputer / laptop harus selalu menyala agar alat bisa merekam data?</span>
+                <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform flex-shrink-0" fill="none"
+                  stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </summary>
+              <div
+                class="px-4 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/80 pt-3">
+                <strong class="text-emerald-300">Tidak perlu.</strong> Alat bekerja secara mandiri langsung ke internet
+                cloud Google. Data akan terus tercatat 24 jam nonstop selama alat tercolok listrik dan terhubung WiFi,
+                meskipun seluruh komputer dan HP Anda dalam keadaan mati.
+              </div>
+            </details>
+
+            <details
+              class="group rounded-2xl bg-slate-900/70 border border-slate-800 open:border-teal-500/40 transition">
+              <summary
+                class="cursor-pointer list-none px-4 py-3.5 flex items-center justify-between gap-3 text-sm font-bold text-white">
+                <span>Q4: Apakah alat mendukung WiFi 5 GHz?</span>
+                <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform flex-shrink-0" fill="none"
+                  stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </summary>
+              <div
+                class="px-4 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/80 pt-3">
+                Semua modul IoT mikrokontroler (ESP8266/ESP32) menggunakan jaringan <strong class="text-white">WiFi 2.4
+                  GHz</strong> standar (jangkauan lebih luas dan stabil menembus dinding). Pastikan router Anda
+                mengaktifkan frekuensi 2.4 GHz.
+              </div>
+            </details>
+
+            <details
+              class="group rounded-2xl bg-slate-900/70 border border-slate-800 open:border-teal-500/40 transition">
+              <summary
+                class="cursor-pointer list-none px-4 py-3.5 flex items-center justify-between gap-3 text-sm font-bold text-white">
+                <span>Q5: Mengapa saat konek ke WiFi EcoSense-Setup di laptop muncul "This site doesn't support a secure
+                  connection" (msftconnecttest)?</span>
+                <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform flex-shrink-0" fill="none"
+                  stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </summary>
+              <div
+                class="px-4 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/80 pt-3 space-y-1.5">
+                <p><strong class="text-slate-200">Penjelasan:</strong> Ini adalah prosedur otomatis sistem operasi
+                  Windows saat mendeteksi hotspot baru. Windows mencoba membuka alamat tes
+                  <code>msftconnecttest.com</code> dengan protokol HTTPS (port 443). Karena alat IoT EcoSense adalah
+                  server lokal offline (HTTP port 80), browser Chrome/Edge menampilkan peringatan keamanan standar
+                  tersebut.
+                </p>
+                <p><strong class="text-teal-300">Solusi:</strong> Sama sekali tidak berbahaya. Cukup klik tombol
+                  <strong>Continue to site</strong> untuk lanjut, atau buka tab baru lalu ketik
+                  <code>http://192.168.4.1</code> langsung di kolom alamat browser.
+                </p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. FOOTER -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-slate-800/80 py-5 bg-slate-950/80 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span class="font-medium text-slate-400">IoT EcoSense &mdash; Smart Environment Monitoring System</span>
+      <span>Jika Anda memerlukan bantuan teknis lebih lanjut, hubungi layanan bantuan pelanggan kami.</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 5. IMAGE LIGHTBOX MODAL -->
+  <!-- ===================================================================== -->
+  <div id="lightboxModal" onclick="if(event.target === this) closeLightbox()"
+    class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div
+      class="relative max-w-4xl w-full bg-slate-900 border border-slate-700 rounded-3xl p-3 sm:p-4 shadow-2xl space-y-3">
+      <button type="button" onclick="closeLightbox()"
+        class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-600 flex items-center justify-center transition"
+        title="Tutup (Esc)">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="flex items-center justify-center bg-slate-950 rounded-2xl overflow-hidden max-h-[75vh]">
+        <img id="lightboxImg" src="" alt="" class="max-h-[75vh] w-auto object-contain">
+      </div>
+      <p id="lightboxCaption" class="text-xs sm:text-sm text-slate-300 text-center px-2 pb-1"></p>
+    </div>
+  </div>
+
+  <script>
+    const IMAGE_EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp'];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initDynamicUrls();
+      initGuideFigures();
+      initTocScrollSpy();
+    });
+
+    function initDynamicUrls() {
+      const origin = (window.location.protocol === 'file:')
+        ? 'https://iot-suhu.ugijunkies.workers.dev'
+        : window.location.origin;
+
+      // Jika di-host di sub-path seperti /web/panduan/, base dashboard adalah parent folder
+      const basePath = window.location.pathname.replace(/\/panduan(\/index\.html|\/)?$/i, '') || '';
+      const dashboardUrl = origin + (basePath === '/' ? '' : basePath);
+
+      const dashEl = document.getElementById('dashboardUrlInline');
+      const magicEl = document.getElementById('magicLinkDisplay');
+
+      if (dashEl) dashEl.textContent = dashboardUrl;
+      if (magicEl) magicEl.textContent = `${dashboardUrl}/?gas=[TEMPEL_URL_WEB_APP_ANDA_DI_SINI]`;
+    }
+
+    function initGuideFigures() {
+      const figures = document.querySelectorAll('.guide-figure');
+      figures.forEach(container => {
+        const imgKey = container.dataset.img;
+        const caption = container.dataset.caption || '';
+
+        container.innerHTML = `
+          <figure class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950/70 flex flex-col h-full">
+            <div class="relative bg-slate-950 flex items-center justify-center min-h-[160px] group">
+              <img
+                src="images/${imgKey}.${IMAGE_EXTENSIONS[0]}"
+                alt="${escapeHtml(caption)}"
+                data-key="${imgKey}"
+                data-ext-idx="0"
+                onerror="handleImageFallback(this)"
+                class="w-full max-h-80 object-contain cursor-zoom-in transition-transform duration-200 group-hover:scale-[1.01]"
+              >
+              <div class="img-placeholder hidden p-6 text-center space-y-1.5">
+                <div class="text-2xl">🖼️</div>
+                <div class="text-xs font-semibold text-slate-300">Gambar belum tersedia</div>
+                <div class="text-[11px] font-mono text-teal-400">web/panduan/images/${imgKey}.png (atau .jpg)</div>
+              </div>
+              <span class="zoom-badge absolute bottom-2 right-2 px-2 py-0.5 rounded-lg bg-slate-900/80 border border-slate-700 text-[10px] text-slate-300 opacity-0 group-hover:opacity-100 transition pointer-events-none">
+                Klik untuk perbesar
+              </span>
+            </div>
+            <figcaption class="px-3.5 py-2.5 text-xs text-slate-400 border-t border-slate-800/80 leading-relaxed bg-slate-900/50">
+              ${escapeHtml(caption)}
+            </figcaption>
+          </figure>
+        `;
+
+        const imgEl = container.querySelector('img');
+        if (imgEl) {
+          imgEl.addEventListener('click', () => openLightbox(imgEl.src, caption));
+        }
+      });
+    }
+
+    function handleImageFallback(imgEl) {
+      const idx = parseInt(imgEl.dataset.extIdx || '0', 10) + 1;
+      const key = imgEl.dataset.key;
+      if (idx < IMAGE_EXTENSIONS.length) {
+        imgEl.dataset.extIdx = String(idx);
+        imgEl.src = `images/${key}.${IMAGE_EXTENSIONS[idx]}`;
+      } else {
+        imgEl.classList.add('hidden');
+        const parent = imgEl.parentElement;
+        const placeholder = parent.querySelector('.img-placeholder');
+        const badge = parent.querySelector('.zoom-badge');
+        if (placeholder) placeholder.classList.remove('hidden');
+        if (badge) badge.classList.add('hidden');
+      }
+    }
+
+    function openLightbox(src, caption) {
+      const modal = document.getElementById('lightboxModal');
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption;
+      modal.classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    function expandFaqsForPrint() {
+      document.querySelectorAll('#faqContainer details').forEach(d => {
+        if (!d.hasAttribute('data-was-open')) {
+          d.dataset.wasOpen = d.open ? '1' : '0';
+        }
+        d.open = true;
+      });
+    }
+
+    function restoreFaqsAfterPrint() {
+      document.querySelectorAll('#faqContainer details').forEach(d => {
+        if (d.dataset.wasOpen === '0') d.open = false;
+        delete d.dataset.wasOpen;
+      });
+    }
+
+    window.addEventListener('beforeprint', expandFaqsForPrint);
+    window.addEventListener('afterprint', restoreFaqsAfterPrint);
+
+    async function printGuide() {
+      expandFaqsForPrint();
+      const imgs = Array.from(document.querySelectorAll('.guide-figure img'));
+      await Promise.all(imgs.map(img => {
+        if (img.classList.contains('hidden') || img.complete) return Promise.resolve();
+        return new Promise(resolve => {
+          img.addEventListener('load', resolve, { once: true });
+          img.addEventListener('error', resolve, { once: true });
+        });
+      }));
+      window.print();
+    }
+
+    function copyTextFromEl(elId, btn) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      navigator.clipboard.writeText(el.textContent.trim()).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Tersalin!';
+        setTimeout(() => { btn.textContent = orig; }, 1500);
+      });
+    }
+
+    function initTocScrollSpy() {
+      const links = document.querySelectorAll('#desktopToc .toc-link');
+      const sections = Array.from(document.querySelectorAll('main section[id]'));
+      if (!sections.length || !links.length) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            links.forEach(l => l.classList.remove('active'));
+            const active = document.querySelector(`#desktopToc a[href="#${entry.target.id}"]`);
+            if (active) active.classList.add('active');
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px' });
+
+      sections.forEach(sec => observer.observe(sec));
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+
+</html>

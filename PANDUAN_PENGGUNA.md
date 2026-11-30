@@ -30,11 +30,14 @@ Alat ini dirancang dengan arsitektur **Serverless Pribadi**:
 ## 2. Isi Dalam Paket Penjualan
 
 Sebelum memulai, pastikan paket produk Anda berisi:
-1. Unit Utama Sensor IoT EcoSense (Modul Mikrokontroler + Sensor Suhu & Kelembaban Presisi).
-2. Kabel Daya USB (Tipe Micro-USB atau Type-C sesuai varian).
-3. Buku Petunjuk / Kartu Tautan Aktivasi.
+1. Unit Utama Sensor IoT EcoSense (Modul Mikrokontroler + Sensor Suhu & Kelembaban DHT22).
+2. Tautan / Link Panduan & Aktivasi Online (panduan diakses langsung melalui URL web, tanpa buku cetak).
 
-> **Catatan Daya:** Gunakan adaptor charger HP (5V / 1A atau 5V / 2A) atau port USB yang stabil untuk menyalakan alat.
+> **Rentang Ukur & Toleransi Sensor (DHT22):**
+> * **Suhu:** Rentang ukur **0°C – 80°C** dengan toleransi pembacaan sekitar **±1°C**.
+> * **Kelembaban (RH):** Rentang ukur **0% – 100% RH** dengan toleransi pembacaan sekitar **±5% RH**.
+
+> **Catatan Daya:** Kabel USB dan adaptor tidak termasuk dalam paket. Gunakan kabel daya USB serta adaptor charger HP (5V / 1A atau 5V / 2A) atau port USB yang stabil untuk menyalakan alat.
 
 ---
 
@@ -64,10 +67,11 @@ Untuk menampung data sensor, Anda cukup membuat salinan template database Google
 6. Jika muncul jendela izin keamanan Google:
    * Klik **Beri Akses** (*Authorize access*) $\rightarrow$ Pilih akun Google Anda.
    * Jika muncul peringatan *"Google hasn't verified this app"*, klik tautan kecil di bawah: **Advanced** (*Lanjutan*) $\rightarrow$ klik **Go to IoT EcoSense (unsafe)** $\rightarrow$ klik **Allow** (*Izinkan*).
-7. Salin teks **URL Aplikasi Web** (*Web App URL*) yang berakhiran `/exec`.  
+7. Klik tombol **Salin** pada bagian **Aplikasi web $\rightarrow$ URL** (*Web App URL*) yang diawali `https://script.google.com/...` dan berakhiran `/exec`.  
+   > **Penting:** Pastikan yang disalin adalah **URL Aplikasi web**, **BUKAN** *ID Penerapan* di bagian atas.  
    *Contoh format URL:*  
    `https://script.google.com/macros/s/AKfycb.../exec`
-8. **Simpan URL ini di catatan HP/Laptop Anda.** URL inilah "kunci server" pribadi Anda.
+8. **Simpan URL ini di catatan HP/Laptop Anda** (lalu klik **Selesai**). URL inilah "kunci server" pribadi Anda — jaga kerahasiaannya.
 
 ---
 
