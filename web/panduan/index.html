@@ -225,9 +225,9 @@
   <!-- 1. TOP NAVBAR -->
   <!-- ===================================================================== -->
   <header class="border-b border-slate-800/80 bg-slate-900/90 backdrop-blur-xl sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
       <!-- Brand -->
-      <a href="../" class="flex items-center space-x-3 min-w-0 group">
+      <a href="../" class="flex items-center space-x-2.5 sm:space-x-3 min-w-0 flex-1 overflow-hidden group">
         <div
           class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-teal-500 via-teal-400 to-cyan-400 flex items-center justify-center shadow-lg shadow-teal-500/25 flex-shrink-0 group-hover:scale-105 transition-transform">
           <svg class="w-4 h-4 sm:w-5 sm:h-5 text-slate-950 font-black" fill="none" stroke="currentColor"
@@ -235,12 +235,11 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
         </div>
-        <div class="min-w-0">
+        <div class="min-w-0 flex-1">
           <div class="flex items-center space-x-2">
-            <span class="text-sm sm:text-base font-black tracking-tight text-white whitespace-nowrap">IoT
-              EcoSense</span>
+            <span class="text-sm sm:text-base font-black tracking-tight text-white truncate">IoT EcoSense</span>
             <span
-              class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-teal-500/15 text-teal-300 border border-teal-500/30 whitespace-nowrap">
+              class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold rounded-full bg-teal-500/15 text-teal-300 border border-teal-500/30 whitespace-nowrap flex-shrink-0">
               Panduan Resmi
             </span>
           </div>
@@ -249,23 +248,23 @@
       </a>
 
       <!-- Actions -->
-      <div class="flex items-center space-x-2 flex-shrink-0">
+      <div class="flex items-center space-x-1.5 sm:space-x-2 flex-shrink-0">
         <button type="button" onclick="printGuide()"
-          class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition text-xs font-semibold"
+          class="inline-flex items-center space-x-1.5 p-2 sm:px-3 sm:py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition text-xs font-semibold flex-shrink-0"
           title="Cetak atau simpan sebagai PDF">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
           </svg>
-          <span>Cetak / PDF</span>
+          <span class="hidden sm:inline">Cetak / PDF</span>
         </button>
 
         <a href="../"
-          class="inline-flex items-center space-x-1.5 px-3 py-2 sm:px-4 sm:py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs shadow-md shadow-teal-700/20 transition">
+          class="inline-flex items-center space-x-1.5 px-2.5 py-2 sm:px-4 sm:py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs shadow-md shadow-teal-700/20 transition whitespace-nowrap flex-shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
           </svg>
-          <span>Buka Dashboard</span>
+          <span><span class="hidden sm:inline">Buka </span>Dashboard</span>
         </a>
       </div>
     </div>
