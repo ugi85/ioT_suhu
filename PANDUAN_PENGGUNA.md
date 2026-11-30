@@ -1,7 +1,7 @@
 # 📘 PANDUAN PENGGUNA (USER MANUAL)
 ## Sistem Monitoring Suhu & Kelembaban IoT EcoSense
 
-Selamat datang di **IoT EcoSense**! Dokumen ini adalah panduan resmi langkah demi langkah untuk mengaktifkan, menghubungkan, dan memantau alat IoT EcoSense Anda secara mandiri dengan mudah dan aman.
+Selamat datang di **IoT EcoSense**! Dokumen ini adalah panduan resmi langkah demi langkah untuk menyiapkan, menghubungkan, dan memantau alat IoT EcoSense Anda secara mandiri dengan mudah dan aman.
 
 ---
 
@@ -10,7 +10,7 @@ Selamat datang di **IoT EcoSense**! Dokumen ini adalah panduan resmi langkah dem
 2. [Isi Dalam Paket Penjualan](#2-isi-dalam-paket-penjualan)
 3. [Langkah 1: Membuat Database Pribadi (Google Spreadsheet)](#3-langkah-1-membuat-database-pribadi-google-spreadsheet)
 4. [Langkah 2: Menghubungkan Alat ke WiFi Rumah/Kantor](#4-langkah-2-menghubungkan-alat-ke-wifi-rumahkantor)
-5. [Langkah 3: Membuka & Mengaktifkan Dashboard Web](#5-langkah-3-membuka--mengaktifkan-dashboard-web)
+5. [Langkah 3: Membuka & Menghubungkan Dashboard Web](#5-langkah-3-membuka--menghubungkan-dashboard-web)
 6. [Langkah 4: Panduan Fitur Dashboard Web](#6-langkah-4-panduan-fitur-dashboard-web)
 7. [Arti Indikator Lampu LED pada Alat](#7-arti-indikator-lampu-led-pada-alat)
 8. [Cara Ganti WiFi / Pindah Lokasi (Reset Alat)](#8-cara-ganti-wifi--pindah-lokasi-reset-alat)
@@ -31,7 +31,7 @@ Alat ini dirancang dengan arsitektur **Serverless Pribadi**:
 
 Sebelum memulai, pastikan paket produk Anda berisi:
 1. Unit Utama Sensor IoT EcoSense (Modul Mikrokontroler + Sensor Suhu & Kelembaban DHT22).
-2. Tautan / Link Panduan & Aktivasi Online (panduan diakses langsung melalui URL web, tanpa buku cetak).
+2. Tautan / Link Panduan Online (panduan diakses langsung melalui URL web, tanpa buku cetak).
 
 > **Rentang Ukur & Toleransi Sensor (DHT22):**
 > * **Suhu:** Rentang ukur **0°C – 80°C** dengan toleransi pembacaan sekitar **±1°C**.
@@ -97,7 +97,7 @@ Untuk menampung data sensor, Anda cukup membuat salinan template database Google
 
 ---
 
-## 5. Langkah 3: Membuka & Mengaktifkan Dashboard Web
+## 5. Langkah 3: Membuka & Menghubungkan Dashboard Web
 
 Semua konsumen menggunakan **1 alamat link website dashboard utama yang sama**, namun masing-masing hanya akan melihat data dari alat miliknya sendiri:
 
